@@ -1,0 +1,555 @@
+/*
+  ШРИФТЫ: первая строка @import (https://fonts.google.com, лучше Cyrillic).
+  --font-heading — заголовки; --font-box — основной текст. Меняй в :root ниже.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap');
+
+:root {
+  --font-heading: "Great Vibes", cursive;
+  --font-box: "Brygada 1918", Georgia, serif;
+  /* Спокойная палитра: нейтральный крем + серо-синий */
+  --bg: #e8e6e1;
+  --paper: #f5f4f0;
+  --paper-2: #ebe9e4;
+  --card: #fafaf8;
+  --line: #c4c2b8;
+  --text: #2d2c28;
+  --muted: #5a5852;
+  --accent: #4a6fa5;
+  --accent-dark: #3d5d8a;
+  --accent-soft: #d4e0ed;
+  --footer-ink: #3d5d8a;
+  --title-color: #2d2c28;
+  --shadow: 0 10px 30px rgba(45, 44, 40, 0.08);
+  --header-bg: rgba(245, 244, 240, 0.92);
+  --hero-1: #f0efe9;
+  --hero-2: #e8e6e0;
+  --hero-3: #dddcd4;
+  --cta-1: #eef0f5;
+  --cta-2: #dce0e8;
+  --card-rgba: rgba(250, 250, 248, 0.95);
+  --footer-bg: rgba(245, 244, 240, 0.95);
+  --btn-primary-color: #f5f4f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== Общая шапка ===== */
+
+header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--text);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  margin-left: 16px;
+}
+
+nav a:hover {
+  color: var(--accent-dark);
+}
+
+/* ===== Кнопки ===== */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--btn-primary-color);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-secondary {
+  background: var(--paper);
+  color: var(--accent-dark);
+  border-color: var(--line);
+}
+
+/* ===== Главная ===== */
+
+body.home-page {
+  font-family: var(--font-box);
+  background:
+    radial-gradient(circle at top left, var(--hero-1) 0%, var(--hero-2) 42%, var(--hero-3) 100%);
+  color: var(--text);
+}
+
+.home-page .logo {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.home-page nav a {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.home-page .hero {
+  padding: 72px 0 42px;
+}
+
+.home-page .hero h1 {
+  font-family: var(--font-heading);
+  font-size: 62px;
+  line-height: 1.08;
+  margin: 0 0 18px;
+  color: var(--title-color);
+  font-weight: 400;
+}
+
+.home-page .hero p {
+  font-family: var(--font-box);
+  font-size: 28px;
+  line-height: 1.35;
+  max-width: 780px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.home-page .btn {
+  font-family: var(--font-box);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.home-page .note {
+  font-family: var(--font-box);
+  font-size: 22px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.home-page section {
+  padding: 34px 0;
+}
+
+.home-page .section-title {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  margin: 0 0 14px;
+  color: var(--title-color);
+  font-weight: 400;
+}
+
+.home-page .section-text {
+  font-family: var(--font-box);
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 0 0 24px;
+  color: var(--muted);
+  max-width: 760px;
+  font-weight: 400;
+}
+
+.home-page .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.home-page .card {
+  background: var(--card-rgba);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.home-page .card h3 {
+  font-family: var(--font-heading);
+  font-size: 31px;
+  margin: 0 0 10px;
+  color: var(--title-color);
+  font-weight: 400;
+}
+
+.home-page .card p,
+.home-page li {
+  font-family: var(--font-box);
+  font-size: 25px;
+  line-height: 1.35;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.home-page ul {
+  padding-left: 24px;
+}
+
+.home-page .cta {
+  background: linear-gradient(180deg, var(--cta-1) 0%, var(--cta-2) 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.home-page .cta h2 {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  margin: 0 0 10px;
+  color: var(--title-color);
+  font-weight: 400;
+}
+
+.home-page .cta p {
+  font-family: var(--font-box);
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ===== Страницы правил (оптимизация для чтения) ===== */
+
+body.rules-page {
+  font-family: var(--font-box);
+  background: var(--paper-2);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.rules-page .logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.rules-page nav a {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.rules-page .hero {
+  padding: 48px 0 36px;
+}
+
+.rules-page .hero .container {
+  max-width: 42em;
+}
+
+.rules-page .hero h1 {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: var(--title-color);
+  font-weight: 600;
+}
+
+.rules-page .hero p {
+  font-family: var(--font-box);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.rules-page section {
+  padding: 2rem 0;
+}
+
+.rules-page .section-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+  color: var(--title-color);
+  font-weight: 600;
+}
+
+.rules-page .section-text {
+  font-family: var(--font-box);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 42em;
+  margin: 0 0 1.5rem;
+}
+
+.rules-page .tips,
+.rules-page .cta,
+.rules-page .paronym-card,
+.rules-page .card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.rules-page .tips {
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  max-width: 42em;
+}
+
+.rules-page .tips ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.rules-page .tips li {
+  font-family: var(--font-box);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 0.5em;
+}
+
+.rules-page .tips li:last-child {
+  margin-bottom: 0;
+}
+
+.rules-page .paronym-list,
+.rules-page .card-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rules-page .paronym-card,
+.rules-page .card {
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+}
+
+.rules-page .paronym-card h3 {
+  font-family: var(--font-heading);
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  color: var(--title-color);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rules-page .paronym-card p {
+  font-family: var(--font-box);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0 0 0.4em;
+}
+
+.rules-page .paronym-card p:last-child {
+  margin-bottom: 0;
+}
+
+.rules-page .card h3 {
+  font-family: var(--font-heading);
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: var(--title-color);
+  font-weight: 600;
+}
+
+.rules-page .card p {
+  font-family: var(--font-box);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.rules-page .label {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rules-page .btn {
+  font-family: var(--font-box);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rules-page .cta {
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  max-width: 42em;
+  margin: 0 auto;
+}
+
+.rules-page .cta h2 {
+  font-family: var(--font-heading);
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+.rules-page .cta p {
+  font-family: var(--font-box);
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ===== Футер ===== */
+
+footer {
+  margin-top: 36px;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--line);
+  padding: 28px 0 36px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-text a {
+  color: var(--accent-dark);
+}
+
+.grade-signature {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.grade-mark {
+  font-family: var(--font-heading);
+  font-size: 82px;
+  line-height: 0.9;
+  color: var(--footer-ink);
+  transform: rotate(-8deg);
+  font-weight: 400;
+}
+
+.grade-name {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  color: var(--footer-ink);
+  transform: rotate(-3deg);
+  padding-bottom: 8px;
+  font-weight: 400;
+}
+
+/* ===== Мобильная версия ===== */
+
+@media (max-width: 720px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 14px;
+  }
+
+  .home-page .hero h1 {
+    font-size: 46px;
+  }
+
+  .home-page .hero p,
+  .home-page .section-text,
+  .home-page .card p,
+  .home-page li,
+  .home-page .cta p {
+    font-size: 22px;
+  }
+
+  .home-page .section-title {
+    font-size: 34px;
+  }
+
+  .home-page .card h3 {
+    font-size: 28px;
+  }
+
+  .rules-page .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .rules-page .paronym-card,
+  .rules-page .card {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+  }
+
+  .grade-mark {
+    font-size: 68px;
+  }
+
+  .grade-name {
+    font-size: 28px;
+  }
+}
